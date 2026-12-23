@@ -19,7 +19,6 @@ make          # ./minishell
 make bonus    # ./minishell_bonus
 ```
 
-The build uses `-Werror`, which GCC 15 rejects in the bundled libft. If that happens, try
-`make CFLAGS="-Wall -Wextra"`.
+The build targets the 42 school `cc`. Newer compilers such as GCC 15 are not supported.
 
 Sources are in `srcs/` (mandatory) and `bonus/`.
