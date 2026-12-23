@@ -1,6 +1,6 @@
 # minishell
 
-A small interactive shell written in C. 42 Common Core team project with [pzinurov](https://github.com/pzinurov).
+A small interactive shell written in C. 42 Common Core team project with pzinurov.
 
 ## Features
 
