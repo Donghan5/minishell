@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/06 01:02:57 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/29 12:39:26 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,7 @@ typedef struct s_glob_pipe
 	int					files_to_close[1024];
 	int					close_count;
 	int					is_exec_ignore;
+	int					is_quoted;
 	char				*name;
 	char				**args;
 	int					op;
@@ -132,14 +133,6 @@ typedef struct s_env
 	int				sts;
 	int				is_interactive;
 }				t_env;
-
-/*
-	Typedef for standard structures
-*/
-typedef struct sigaction \
-					t_sigaction;
-typedef struct termios \
-					t_termios;
 
 // expander_heredoc.c
 char			*expander_heredoc(char *cmd, t_env *env);

@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/06 01:02:57 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/29 12:37:18 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,7 @@ typedef struct s_glob_pipe
 	int					files_to_close[1024];
 	int					close_count;
 	int					is_exec_ignore;
+	int					is_quoted;
 	char				*name;
 	char				**args;
 	int					op;
@@ -136,14 +137,6 @@ typedef struct s_env
 	int				sts;
 	int				is_interactive;
 }				t_env;
-
-/*
-	Typedef for standard structures
-*/
-typedef struct sigaction \
-					t_sigaction;
-typedef struct termios \
-					t_termios;
 
 // ft_realloc.c
 void			*ft_realloc(void *ptr, size_t old_size, size_t new_size);

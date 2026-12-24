@@ -6,7 +6,7 @@
 /*   By: donghank <donghank@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/10 13:23:04 by donghank          #+#    #+#             */
-/*   Updated: 2024/10/18 13:39:55 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,15 +104,15 @@ int	path_search(char **splitted, t_glob_pipe *cmds, t_env *env, int *is_found)
 
 void	search_path_and_run(t_glob_pipe *cmds, t_env *env)
 {
-	char	*path;
 	char	**splitted;
 	int		is_found;
 
 	is_found = 0;
+	splitted = NULL;
 	if (!*cmds->name)
 		compound_error_exit(cmds, env, 127, ": command not found\n");
-	path = getenv_value("PATH", env->environ);
-	splitted = ft_split(path, ':');
+	if (!ft_strchr(cmds->name, '/'))
+		splitted = ft_split(getenv_value("PATH", env->environ), ':');
 	path_search(splitted, cmds, env, &is_found);
 	free_doub_array(splitted);
 	if (!is_found)

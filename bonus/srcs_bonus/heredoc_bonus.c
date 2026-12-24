@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 15:33:12 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/25 18:39:34 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,14 @@ static int	event_hook(void)
 	return (0);
 }
 
-int	ft_heredoc(char *stop_word, int fd, t_env *env)
+static char	*heredoc_line(char *line, t_glob_pipe *doc, t_env *env)
+{
+	if (doc->is_quoted)
+		return (ft_strdup(line));
+	return (expander_heredoc(line, env));
+}
+
+int	ft_heredoc(t_glob_pipe *doc, int fd, t_env *env)
 {
 	char	*line;
 	char	*expanded_line;
@@ -41,9 +48,9 @@ int	ft_heredoc(char *stop_word, int fd, t_env *env)
 		line = readline("> ");
 		if (!line || g_signal_received)
 			break ;
-		if (!ft_strncmp(stop_word, line, ft_strlen(stop_word) + 1))
+		if (!ft_strncmp(doc->name, line, ft_strlen(doc->name) + 1))
 			break ;
-		expanded_line = expander_heredoc(line, env);
+		expanded_line = heredoc_line(line, doc, env);
 		if (!expanded_line)
 			return (free(line), rl_event_hook = NULL, rl_done = 0, 0);
 		ft_putendl_fd(expanded_line, fd);
@@ -53,7 +60,7 @@ int	ft_heredoc(char *stop_word, int fd, t_env *env)
 	if (line)
 		free(line);
 	if (!line && (g_signal_received != SIGINT))
-		printf("%s (wanted `%s')\n", HDOC_ERR, stop_word);
+		printf("%s (wanted `%s')\n", HDOC_ERR, doc->name);
 	if (g_signal_received == SIGINT)
 		return (rl_event_hook = NULL, rl_done = 1, 0);
 	return (rl_event_hook = NULL, rl_done = 1, 1);
@@ -69,7 +76,7 @@ int	setup_heredoc(t_glob_pipe *current, t_glob_pipe *next, int *fd, t_env *env)
 		return (print_file_err("/tmp/sh-thd-86500896238475834"));
 	signal(SIGINT, heredoc_sigint_handler);
 	rl_event_hook = event_hook;
-	heredoc_status = ft_heredoc(next->name, *fd, env);
+	heredoc_status = ft_heredoc(next, *fd, env);
 	smart_close(*fd);
 	set_signal();
 	if (g_signal_received == SIGINT)

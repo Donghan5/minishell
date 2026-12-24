@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/10 13:21:35 by donghank          #+#    #+#             */
-/*   Updated: 2024/10/27 17:16:01 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ int	create_redirs(char ***tokens, int n, int index, t_glob_pipe **temp)
 			(*temp)->args[0] = ft_strdup(tokens[i + 1][0]);
 			(*temp)->args[1] = NULL;
 			(*temp)->name = (*temp)->args[0];
+			(*temp)->is_quoted = tokens[i + 1][1][0];
 		}
 		i++;
 	}

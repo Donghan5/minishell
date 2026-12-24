@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/30 17:28:36 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/27 17:16:09 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ t_glob_pipe	*new_glob_pipe(t_glob_pipe	*prev)
 	new_elem->next = NULL;
 	new_elem->close_count = 0;
 	new_elem->is_exec_ignore = 0;
+	new_elem->is_quoted = 0;
 	new_elem->op = 0;
 	new_elem->pipe_fds[0] = -1;
 	new_elem->pipe_fds[1] = -1;
@@ -102,7 +103,7 @@ int	fill_args(char ***tokens, t_glob_pipe **temp_pipe, int n, int start_index)
 	i_tokens = 0;
 	redirects_amount = 0;
 	i_args = 0;
-	(*temp_pipe)->args = malloc (sizeof (char *) \
+	(*temp_pipe)->args = malloc(sizeof(char *)
 			* (calc_valid_args(tokens, n, start_index) + 1));
 	if (!(*temp_pipe)->args)
 		return (0);
