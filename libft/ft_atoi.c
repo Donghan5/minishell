@@ -6,50 +6,37 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 13:21:12 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/05/16 14:03:15 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:35:03 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-static int	calc_tens(int n)
-{
-	if (n == 1)
-		return (1);
-	return (calc_tens(n - 1) * 10);
-}
-
-static int	ft_numlen(const char *s)
-{
-	int	i;
-
-	i = 0;
-	while (s[i] != '\0' && s[i] >= '0' && s[i] <= '9')
-		i++;
-	return (i);
-}
+#include <limits.h>
 
 int	ft_atoi(const char *nptr)
 {
-	int	res;
-	int	sign;
-	int	numlen;
+	long	res;
+	int		sign;
 
 	res = 0;
 	sign = 1;
 	while (*nptr == ' ' || (*nptr >= 9 && *nptr <= 13))
 		nptr++;
-	if (*nptr == '-')
+	if (*nptr == '-' || *nptr == '+')
 	{
-		sign = -1;
+		if (*nptr == '-')
+			sign = -1;
 		nptr++;
 	}
-	else if (*nptr == '+')
-		nptr++;
-	numlen = ft_numlen(nptr);
-	while (numlen)
+	while (*nptr >= '0' && *nptr <= '9')
 	{
-		res += (*nptr - '0') * calc_tens(numlen);
-		numlen--;
+		if (res > (LONG_MAX - (*nptr - '0')) / 10)
+		{
+			if (sign == -1)
+				return ((int)LONG_MIN);
+			return ((int)LONG_MAX);
+		}
+		res = res * 10 + (*nptr - '0');
 		nptr++;
 	}
-	return (res * sign);
+	return ((int)(res * sign));
 }

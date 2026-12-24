@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 19:35:51 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/05/20 17:00:00 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:35:03 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static int	calc_length(int n)
 	n_u = n;
 	if (n < 0)
 	{
-		n_u = n * (-1);
+		n_u = -n_u;
 		length++;
 	}
 	if (!n_u)
@@ -48,7 +48,7 @@ char	*ft_itoa(int n)
 	if (n < 0)
 	{
 		num[0] = '-';
-		n_u = n * (-1);
+		n_u = -n_u;
 	}
 	num[length] = '\0';
 	if (!n_u)
