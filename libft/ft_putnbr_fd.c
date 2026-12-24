@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 20:19:27 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/05/18 20:40:01 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:37:15 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	ft_putnbr_fd(int n, int fd)
 	if (n < 0)
 	{
 		ft_putchar_fd('-', fd);
-		n_u = n * (-1);
+		n_u = -n_u;
 	}
 	length = calc_length(n_u);
 	if (!length)
