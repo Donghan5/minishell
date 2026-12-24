@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/20 01:20:36 by donghank          #+#    #+#             */
-/*   Updated: 2024/09/30 21:16:31 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:17:45 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ int	env_copy_cnt(char *src, char **dest, t_env *env)
 	int		env_len;
 	char	*status;
 
-	src_idx = 0;
 	if (src[1] == '?')
 	{
 		status = ft_itoa(env->sts);
@@ -30,7 +29,7 @@ int	env_copy_cnt(char *src, char **dest, t_env *env)
 		free(status);
 		return (1);
 	}
-	if (src[1] == '\0' || src[1] == '\"' || ft_iswhitespace((int)src[1]))
+	if (!is_expandable(src[1]))
 		return (**dest = '$', *dest += 1, 0);
 	src_idx = getenv_key(src, &key);
 	env_val = getenv_value(key, env->environ);
@@ -96,6 +95,8 @@ void	copy_strings(char *input, char *dest, t_env *env)
 			idx += single_quote_copy_cnt(&input[idx], &dest_end);
 		else if (input[idx] == '\"' && check_unclosed_quote(&input[idx], '\"'))
 			idx += double_quote_copy_cnt(&input[idx], &dest_end, env);
+		else if (input[idx] == '$' && is_quote(input[idx + 1]))
+			continue ;
 		else if (input[idx] == '$')
 			idx += env_copy_cnt(&input[idx], &dest_end, env);
 		else

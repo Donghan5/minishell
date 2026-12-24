@@ -73,7 +73,6 @@ Not supported: `;`, backslash escapes, wildcards, `~` outside `cd`, and command 
 
 Known differences from Bash:
 
-- Here-documents use a temporary file with a fixed name in `/tmp`, so two shells reading one at the same time can conflict.
 - Bonus: the output of a group with several commands cannot be piped or redirected as a whole. In `(a && b) | wc`, `wc` waits for keyboard input instead, and in `(a && b) > file` the redirection is ignored.
 - Bonus: in `false && a || (b)`, the group after `||` is not run.
 

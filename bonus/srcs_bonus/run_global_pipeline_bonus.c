@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 16:10:24 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/29 12:35:24 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:17:45 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	process_picker(t_glob_pipe *t, t_env *e, int *prev, int non_int_fd)
 	{
 		smart_close(non_int_fd);
 		pid = fork();
-	}	
+	}
 	if ((t->op == PIPE || t->priority > 0 || *prev != -1 || !built)
 		&& (pid == -1))
 		return (close_fds(t, 1, 0), perror("fork"), 0);

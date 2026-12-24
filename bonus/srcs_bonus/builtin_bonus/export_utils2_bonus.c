@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/15 21:23:26 by donghank          #+#    #+#             */
-/*   Updated: 2024/10/18 22:12:45 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:22:49 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,14 @@
 int	find_key_index(char **env_arr, char *key)
 {
 	int	i;
+	int	key_len;
 
 	i = 0;
+	key_len = ft_strlen(key);
 	while (env_arr[i])
 	{
-		if (!(ft_strncmp(env_arr[i], key, ft_strlen(key))) && \
-		env_arr[i][ft_strlen(key)] == '=')
+		if (!ft_strncmp(env_arr[i], key, key_len)
+			&& (env_arr[i][key_len] == '=' || !env_arr[i][key_len]))
 			return (i);
 		i++;
 	}
@@ -54,8 +56,8 @@ int	update_env_array(t_env *env, char *key_value)
 	var_index = find_key_index(env->environ, key);
 	free(key);
 	if (var_index != -1)
-		return (free(env->environ[var_index]), \
-		env->environ[var_index] = ft_strdup(key_value), SUCCESS);
+		return (free(env->environ[var_index]),
+			env->environ[var_index] = ft_strdup(key_value), SUCCESS);
 	size_env = size_environ(env);
 	new_env = (char **)malloc(sizeof(char *) * (size_env + 2));
 	if (!new_env)

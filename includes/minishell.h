@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/06 01:02:57 by pzinurov          #+#    #+#             */
-/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:22:49 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,12 +71,9 @@ enum e_operator
 # define STDOUT 1
 # define STDIN 0
 
-// define to env_utils2
-# define UPDATED 1
-# define NOT_UPDATED 0
-
 // define buffer to use in gnl func
 # define BUFFER_SIZE 256
+# define LINE_SIZE 70000
 
 // error msgs
 # define ALLOC_ERROR "Allocate fail"
@@ -114,32 +111,24 @@ typedef struct s_glob_pipe
 }				t_glob_pipe;
 
 /*
-	Name=value list, used to work with environment
-*/
-typedef struct s_name_value
-{
-	char				*name;
-	char				*value;
-	struct s_name_value	*next;
-}				t_name_value;
-
-/*
 	Global environment structure, carries env variables and last exit status
 */
 typedef struct s_env
 {
 	char			**environ;
-	t_name_value	*environ_name_value;
 	int				sts;
 	int				is_interactive;
 }				t_env;
 
 // expander_heredoc.c
-char			*expander_heredoc(char *cmd, t_env *env);
+char			*expander_heredoc(char *line, t_env *env);
 
 // heredoc.c
 int				setup_heredoc(t_glob_pipe *current,
 					t_glob_pipe *next, int *fd, t_env *env);
+
+// open_tmp_file.c
+int				open_tmp_file(int fds[2]);
 
 // access_checks.c
 int				can_access(char *path);
@@ -180,7 +169,6 @@ int				handle_errors_tokens(char **d_arr, char ***tokens, char *msg);
 void			free_glob_pipe(t_glob_pipe **glob_pipe);
 
 // ft_get.c
-char			*get_value_for_name(t_name_value *arr, char *name);
 char			*replace_home_tilde(char *cwd);
 char			*get_hostname(void);
 char			*get_prompt(void);
@@ -197,6 +185,8 @@ void			builtin_run(t_env *env, t_glob_pipe *cmd);
 
 // execute.c
 void			search_path_and_run(t_glob_pipe *glob_pipe, t_env *env);
+
+// close_fds.c
 void			close_fds(t_glob_pipe *glob_pipe, int close_pipes,
 					int pipes_prev_only);
 
@@ -231,7 +221,6 @@ int				parse(t_glob_pipe **glob_pipe, char ***tokens);
 
 // utils.c
 void			smart_print_err(char *msg);
-void			print_arr(char **arr);
 void			free_doub_array(char **arr);
 char			*triple_strjoin(char *s1, char *s2, char *s3);
 char			*get_next_line(int fd);
@@ -256,16 +245,9 @@ void			set_signal(void);
 // env_utils.c
 int				size_env_value(char *str, int size, char **envp);
 int				size_env_key(char *str);
-char			*get_key_from_env(char *env_str);
+int				is_expandable(char next);
 int				env_cnt(char *str, int *size, t_env *env);
 int				get_env_parse_len(char *str, t_env *env);
-
-// env_utils2.c
-void			create_new_env_var(char *tok_str, t_env *env);
-char			*swap_new_env_var(t_env *env, char *var_name, char *new_var);
-int				update_new_env_var(char *var, char *new_val, t_env *env);
-void			env_add_front(t_name_value **env_node, t_name_value *new_node);
-t_name_value	*new_env_node(char *content);
 
 // shlvl.c
 void			increment_shell_level(t_env *env);
@@ -283,10 +265,8 @@ char			*expander(char *cmd, t_env *env);
 int				prepare_pipeline(t_glob_pipe *glob_pipe, t_env *env);
 
 // export_utils.c
-int				env_list_size(t_name_value *env_node);
-char			**env_lst_to_array(t_name_value *env_node);
 void			sort_env_array(char **env_arr);
-int				print_export(t_env *env);
+void			print_export(t_env *env);
 
 // export_utils2.c
 int				update_env_array(t_env *env, char *key_value);
@@ -294,7 +274,6 @@ int				find_key_index(char **env_arr, char *key);
 int				size_environ(t_env	*env);
 
 // export.c
-int				ft_export(t_glob_pipe *cmd, t_env *env);
 void			export(t_glob_pipe *cmd, t_env *env);
 
 // unset.c
@@ -302,7 +281,7 @@ int				unset(t_glob_pipe *cmd, t_env *env);
 void			unset_check(t_glob_pipe *cmd, t_env *env);
 
 // unset_utils.c
-char			*key_duplicate(t_glob_pipe *cmd);
+char			*get_key_from_env(char *env_str);
 int				getenv_key(char *src, char **key);
 char			*getenv_value(char *key, char **envp);
 
@@ -311,8 +290,6 @@ int				echo(t_glob_pipe *cmd);
 void			echo_check(t_glob_pipe *cmd, t_env *env);
 
 // env_tool.c
-void			add_new_environ(t_env *env, char *name, char *value);
-t_name_value	*new_node_value(void);
 char			*ft_getenv(const char *name, t_env *env);
 int				update_environ(t_env *env, char *key_value);
 

@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/30 21:11:24 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/18 22:11:29 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:17:45 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ long int	ft_atol(char *str, int *err)
 		res = res * 10 + (str[i++] - '0');
 	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
 		i++;
-	if (str[i] || i - j > 20 || ((sign == -1 && (res - 1) > LONG_MAX) || \
-	(sign == 1 && (res > LONG_MAX))))
+	if (str[i] || i - j > 20 || ((sign == -1 && (res - 1) > LONG_MAX)
+			|| (sign == 1 && (res > LONG_MAX))))
 		*err = 1;
 	return ((int)(sign * res) % 256);
 }

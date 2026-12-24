@@ -6,32 +6,11 @@
 /*   By: donghank <donghank@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/16 11:33:38 by donghank          #+#    #+#             */
-/*   Updated: 2024/09/25 17:05:33 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:22:49 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-// to dup the key
-char	*key_duplicate(t_glob_pipe *cmd)
-{
-	char	*key_dup;
-	int		key_size;
-	int		i;
-
-	key_size = size_env_key(cmd->args[1]);
-	key_dup = (char *)malloc(sizeof(char) * (key_size + 1));
-	if (!key_dup)
-		return (NULL);
-	i = 0;
-	while (i < key_size)
-	{
-		key_dup[i] = cmd->args[1][i];
-		i++;
-	}
-	key_dup[i] = '\0';
-	return (key_dup);
-}
 
 // get key and return the length of the key
 int	getenv_key(char *src, char **key)
@@ -58,4 +37,17 @@ char	*getenv_value(char *key, char **envp)
 		i++;
 	}
 	return (NULL);
+}
+
+// to search the key(name)
+char	*get_key_from_env(char *env_str)
+{
+	int		key_size;
+	char	*key;
+
+	key_size = 0;
+	while (env_str[key_size] && env_str[key_size] != '=')
+		key_size++;
+	key = ft_substr(env_str, 0, key_size);
+	return (key);
 }

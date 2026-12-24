@@ -6,7 +6,7 @@
 /*   By: donghank <donghank@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/10 22:29:47 by donghank          #+#    #+#             */
-/*   Updated: 2024/10/01 14:05:08 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:17:45 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,14 +44,19 @@ int	size_env_key(char *str)
 	return (idx - 1);
 }
 
-// to return env length
-// when meet ? --> exit(quit...?) the program
+// a '$' only starts an expansion before '?' or a variable name
+int	is_expandable(char next)
+{
+	return (next == '?' || next == '_' || ft_isalnum(next));
+}
+
+// add the expanded length of the parameter at str to size
+// return how many characters follow the '$' in its name
 int	env_cnt(char *str, int *size, t_env *env)
 {
 	int		idx;
 	char	*status;
 
-	idx = 0;
 	if (str[1] == '?')
 	{
 		status = ft_itoa(env->sts);
@@ -59,17 +64,14 @@ int	env_cnt(char *str, int *size, t_env *env)
 		free(status);
 		return (1);
 	}
-	if (str[1] == '\0' || str[1] == '\"')
-	{
-		*size += 1;
-		return (0);
-	}
+	if (!is_expandable(str[1]))
+		return (*size += 1, 0);
 	idx = size_env_key(str);
 	*size += size_env_value(str, idx, env->environ);
 	return (idx);
 }
 
-// to get parsed len of the env
+// length of the expanded string, it must follow the same steps as copy_strings
 int	get_env_parse_len(char *str, t_env *env)
 {
 	int	idx;
@@ -79,27 +81,16 @@ int	get_env_parse_len(char *str, t_env *env)
 	size = 0;
 	while (str[++idx])
 	{
-		if (str[idx] == '\'' && check_unclosed_quote(str, '\''))
-			size += single_quote_cnt(&str[idx], &size);
-		else if (str[idx] == '\"' && check_unclosed_quote(str, '\"'))
-			size += double_quote_cnt(&str[idx], &size, env);
+		if (str[idx] == '\'' && check_unclosed_quote(&str[idx], '\''))
+			idx += single_quote_cnt(&str[idx], &size);
+		else if (str[idx] == '\"' && check_unclosed_quote(&str[idx], '\"'))
+			idx += double_quote_cnt(&str[idx], &size, env);
+		else if (str[idx] == '$' && is_quote(str[idx + 1]))
+			continue ;
 		else if (str[idx] == '$')
-			size += env_cnt(&str[idx], &size, env);
-		else if (str[idx])
+			idx += env_cnt(&str[idx], &size, env);
+		else
 			size++;
 	}
 	return (size);
-}
-
-// to search the key(name)
-char	*get_key_from_env(char *env_str)
-{
-	int		key_size;
-	char	*key;
-
-	key_size = 0;
-	while (env_str[key_size] && env_str[key_size] != '=')
-		key_size++;
-	key = ft_substr(env_str, 0, key_size);
-	return (key);
 }

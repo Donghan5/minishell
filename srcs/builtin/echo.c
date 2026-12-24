@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:30:11 by donghank          #+#    #+#             */
-/*   Updated: 2024/09/30 21:18:38 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:22:49 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@ static void	print_cmds(t_glob_pipe *cmd, int i)
 {
 	while (cmd->args[i])
 	{
-		printf("%s", cmd->args[i]);
+		ft_putstr_fd(cmd->args[i], STDOUT_FILENO);
 		if (cmd->args[i + 1])
-			printf(" ");
+			ft_putstr_fd(" ", STDOUT_FILENO);
 		i++;
 	}
 }
@@ -49,7 +49,7 @@ int	echo(t_glob_pipe *cmd)
 	}
 	print_cmds(cmd, i);
 	if (newline)
-		printf("\n");
+		ft_putstr_fd("\n", STDOUT_FILENO);
 	return (SUCCESS);
 }
 

@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/29 19:09:29 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/18 22:11:56 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:17:45 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,35 +14,19 @@
 
 int	can_access(char *path)
 {
-	if (access(path, X_OK) == 0)
-		return (1);
-	if (access(path, W_OK) == 0)
-		return (1);
-	if (access(path, R_OK) == 0)
-		return (1);
-	return (0);
+	return (access(path, X_OK) == 0);
 }
 
 int	does_exist(char *path)
 {
-	struct stat	buffer;
+	struct stat	info;
 
-	if (stat(path, &buffer) == 0)
-		return (1);
-	return (0);
+	return (stat(path, &info) == 0);
 }
 
 int	is_directory(char *path)
 {
-	DIR	*dir;
+	struct stat	info;
 
-	if (*path != '/' && *path != '.')
-		return (0);
-	dir = opendir(path);
-	if (dir)
-	{
-		closedir(dir);
-		return (1);
-	}
-	return (0);
+	return (stat(path, &info) == 0 && S_ISDIR(info.st_mode));
 }

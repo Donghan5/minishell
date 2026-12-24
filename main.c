@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/06 00:58:35 by pzinurov          #+#    #+#             */
-/*   Updated: 2024/10/29 12:38:20 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:22:49 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ void	parse_env(t_env *env, char **envs)
 	i = 0;
 	env->sts = 0;
 	env->environ = NULL;
-	env->environ_name_value = NULL;
 	env->is_interactive = 1;
 	while (envs && envs[i])
 		i++;
@@ -128,7 +127,6 @@ int	main(int argc, char **argv, char **envp)
 
 	parse_env(&env, envp);
 	increment_shell_level(&env);
-	header();
 	using_history();
 	set_signal();
 	if (!isatty(STDIN_FILENO) || argc > 1)
@@ -136,6 +134,7 @@ int	main(int argc, char **argv, char **envp)
 		env.is_interactive = 0;
 		read_from_files(&env, argc, argv);
 	}
+	header();
 	while (1)
 	{
 		line = get_line(&env);

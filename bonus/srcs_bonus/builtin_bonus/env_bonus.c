@@ -6,32 +6,26 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/29 15:39:51 by donghank          #+#    #+#             */
-/*   Updated: 2024/10/18 22:12:59 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:22:49 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/minishell_bonus.h"
 
+/*
+	Names exported without a value are not part of the environment.
+*/
 void	ft_env(t_env *env)
 {
-	char			**env_arr;
-	char			*key;
-	char			*value;
-	int				i;
+	int	i;
 
-	env_arr = env->environ;
-	if (!env_arr)
-		return ;
-	sort_env_array(env_arr);
+	sort_env_array(env->environ);
 	i = 0;
-	while (env_arr[i])
+	while (env->environ[i])
 	{
-		key = get_key_from_env(env_arr[i]);
-		value = getenv_value(key, env_arr);
-		if (value && value[0] != '\0')
-			printf("%s=%s\n", key, value);
+		if (ft_strchr(env->environ[i], '='))
+			ft_putendl_fd(env->environ[i], STDOUT_FILENO);
 		i++;
-		free(key);
 	}
 }
 

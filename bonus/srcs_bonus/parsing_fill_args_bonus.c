@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/30 17:28:36 by pzinurov          #+#    #+#             */
-/*   Updated: 2026/12/24 01:58:39 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:18:12 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,13 +96,8 @@ int	copy_args_to_gpipe(char ***tokens, t_glob_pipe *tmp, int n, int start_i)
 /* returns amount of redirects found */
 int	fill_args(char ***tokens, t_glob_pipe **temp_pipe, int n, int start_index)
 {
-	int	i_tokens;
-	int	i_args;
 	int	redirects_amount;
 
-	i_tokens = 0;
-	redirects_amount = 0;
-	i_args = 0;
 	(*temp_pipe)->args = malloc(sizeof(char *)
 			* (calc_valid_args(tokens, n, start_index) + 1));
 	if (!(*temp_pipe)->args)

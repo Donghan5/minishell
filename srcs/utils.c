@@ -6,7 +6,7 @@
 /*   By: pzinurov <pzinurov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/10 13:20:36 by donghank          #+#    #+#             */
-/*   Updated: 2024/09/30 21:03:45 by pzinurov         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:22:49 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,20 +21,6 @@ void	smart_print_err(char *msg)
 	}
 	else
 		ft_putstr_fd(msg, 2);
-}
-
-void	print_arr(char **arr)
-{
-	int		i;
-
-	i = 0;
-	if (!arr)
-		return ;
-	while (arr[i])
-	{
-		printf("%s\n", arr[i]);
-		i++;
-	}
 }
 
 void	free_doub_array(char **arr)
@@ -66,19 +52,19 @@ char	*triple_strjoin(char *s1, char *s2, char *s3)
 	return (new_str);
 }
 
-// to get the hostname == maybe put the gnl in files..?
+/*
+	Returns the next line of fd, longer lines are split at LINE_SIZE.
+*/
 char	*get_next_line(int fd)
 {
 	static char	buffer[BUFFER_SIZE];
-	char		line[70000];
 	static int	buffer_readed;
 	static int	buffer_pos;
+	char		line[LINE_SIZE];
 	int			i;
 
 	i = 0;
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
-	while (line[i - 1] != '\n')
+	while (i < LINE_SIZE - 1 && (i == 0 || line[i - 1] != '\n'))
 	{
 		if (buffer_pos >= buffer_readed)
 		{

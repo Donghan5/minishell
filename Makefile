@@ -1,13 +1,14 @@
 SRC = main.c srcs/ft_whitespace.c srcs/builtins.c srcs/header.c \
 	srcs/execute.c srcs/fill.c srcs/ft_exit.c srcs/ft_get.c srcs/parsing.c \
 	srcs/free.c srcs/utils.c srcs/signal.c srcs/expander/quote.c srcs/expander/expander_utils.c srcs/expander/expander.c \
-	srcs/env/env_utils.c srcs/env/env_utils2.c srcs/env/shlvl.c srcs/prepare_pipeline.c \
+	srcs/env/env_utils.c srcs/env/shlvl.c srcs/prepare_pipeline.c \
 	srcs/builtin/export.c srcs/builtin/export_utils.c srcs/builtin/export_utils2.c srcs/builtin/unset.c \
 	srcs/builtin/cd.c srcs/builtin/pwd.c srcs/builtin/unset_utils.c srcs/builtin/echo.c \
 	srcs/run_global_pipeline.c srcs/tokenizer.c srcs/pre_parsing.c srcs/env/env_tool.c \
 	srcs/access_checks.c srcs/parsing_fill_args.c srcs/operator_checks.c srcs/is_lex_error.c \
 	srcs/run_processes.c srcs/calc_tokens.c srcs/create_new_token.c srcs/builtin/env.c \
-	srcs/ft_atol.c srcs/heredoc.c srcs/expander_heredoc.c srcs/exit_utils.c
+	srcs/ft_atol.c srcs/heredoc.c srcs/expander_heredoc.c srcs/exit_utils.c srcs/close_fds.c \
+	srcs/open_tmp_file.c
 
 SRC_BONUS = bonus/main_bonus.c bonus/srcs_bonus/ft_whitespace_bonus.c bonus/srcs_bonus/builtins_bonus.c \
 	bonus/srcs_bonus/header_bonus.c bonus/srcs_bonus/execute_bonus.c bonus/srcs_bonus/fill_bonus.c \
@@ -15,7 +16,7 @@ SRC_BONUS = bonus/main_bonus.c bonus/srcs_bonus/ft_whitespace_bonus.c bonus/srcs
 	bonus/srcs_bonus/free_bonus.c bonus/srcs_bonus/utils_bonus.c \
 	bonus/srcs_bonus/signal_bonus.c bonus/srcs_bonus/expander_bonus/quote_bonus.c \
 	bonus/srcs_bonus/expander_bonus/expander_utils_bonus.c bonus/srcs_bonus/expander_bonus/expander_bonus.c \
-	bonus/srcs_bonus/env_bonus/env_utils_bonus.c bonus/srcs_bonus/env_bonus/env_utils2_bonus.c \
+	bonus/srcs_bonus/env_bonus/env_utils_bonus.c \
 	bonus/srcs_bonus/env_bonus/shlvl_bonus.c bonus/srcs_bonus/prepare_pipeline_bonus.c \
 	bonus/srcs_bonus/builtin_bonus/export_bonus.c bonus/srcs_bonus/builtin_bonus/export_utils_bonus.c \
 	bonus/srcs_bonus/builtin_bonus/export_utils2_bonus.c bonus/srcs_bonus/builtin_bonus/unset_bonus.c \
@@ -27,7 +28,8 @@ SRC_BONUS = bonus/main_bonus.c bonus/srcs_bonus/ft_whitespace_bonus.c bonus/srcs
 	bonus/srcs_bonus/is_lex_error_bonus.c bonus/srcs_bonus/run_processes_bonus.c \
 	bonus/srcs_bonus/calc_tokens_bonus.c bonus/srcs_bonus/create_new_token_bonus.c bonus/srcs_bonus/builtin_bonus/env_bonus.c \
 	bonus/srcs_bonus/ft_atol_bonus.c bonus/srcs_bonus/heredoc_bonus.c bonus/srcs_bonus/run_managers_bonus.c \
-	bonus/srcs_bonus/expander_heredoc_bonus.c bonus/srcs_bonus/exit_utils_bonus.c bonus/srcs_bonus/ft_realloc_bonus.c
+	bonus/srcs_bonus/expander_heredoc_bonus.c bonus/srcs_bonus/exit_utils_bonus.c bonus/srcs_bonus/ft_realloc_bonus.c \
+	bonus/srcs_bonus/close_fds_bonus.c bonus/srcs_bonus/open_tmp_file_bonus.c
 
 OBJ = $(SRC:.c=.o)
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
